@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  border-color: theme('colors.border');
+}
+
+body {
+  @apply bg-background antialiased;
+  color: #4a2f19;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  min-height: 100vh;
+}
+
+a {
+  @apply text-inherit no-underline;
+}
+
+/* Grain overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)' opacity='0.018'/%3E%3C/svg%3E");
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(230, 126, 34, 0.34); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(230, 126, 34, 0.56); }
+
+/* Text selection */
+::selection { background-color: rgba(230, 126, 34, 0.24); }
+
+/* Mono label utility */
+.label-mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: theme('colors.muted');
+}
+
+/* Token efficiency bar */
+.efficiency-bar {
+  height: 3px;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+/* Smooth card transitions */
+.card-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.card-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: theme('boxShadow.card-hover');
+  border-color: rgba(230, 126, 34, 0.24);
+}
+
+/* Brick connector line */
+.brick-connector {
+  position: relative;
+}
+.brick-connector::before {
+  content: '';
+  position: absolute;
+  left: 19px;
+  top: 100%;
+  width: 2px;
+  height: 12px;
+  background: linear-gradient(to bottom, theme('colors.border'), transparent);
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid rgba(230, 126, 34, 0.45);
+  outline-offset: 2px;
+}
+
+/* Warm text remap for light theme */
+.text-slate-50,
+.text-slate-100 {
+  color: #4a2b14;
+}
+.text-slate-200 {
+  color: #603c21;
+}
+.text-slate-300 {
+  color: #7a5636;
+}
+.text-slate-400 {
+  color: #8f6b4c;
+}
